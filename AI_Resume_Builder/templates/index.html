@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}AI Resume Builder System{% endblock %}
+{% block content %}
+<section class="home-hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow">Final Semester Project</p>
+            <h1>AI Resume Builder System</h1>
+            <p class="lead">Create polished resumes with secure accounts, editable templates, AI-style guidance, and instant PDF download.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Start Building</a>
+                <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Login</a>
+            </div>
+        </div>
+        <div class="resume-preview-panel">
+            <div class="paper-mini">
+                <div class="paper-header"></div>
+                <div class="paper-line w-75"></div>
+                <div class="paper-line w-50"></div>
+                <div class="paper-section"></div>
+                <div class="paper-line"></div>
+                <div class="paper-line w-75"></div>
+                <div class="paper-section"></div>
+                <div class="paper-line"></div>
+                <div class="paper-line w-50"></div>
+            </div>
+            <div class="floating-note">AI Suggestions Ready</div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h2>Resume Builder</h2>
+                <p>Fill one organized form and generate a professional resume preview instantly.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h2>SQLite Storage</h2>
+                <p>Accounts and resumes are saved locally in a database you can inspect in VS Code.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h2>PDF Export</h2>
+                <p>Download a ready-to-submit PDF without relying on a paid external service.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

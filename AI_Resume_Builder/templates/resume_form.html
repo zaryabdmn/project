@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Resume{% endblock %}
+{% block content %}
+<section class="container pb-5">
+    <div class="form-header">
+        <div>
+            <p class="eyebrow text-primary">{{ mode }} Resume</p>
+            <h1>Resume Details</h1>
+            <p class="text-muted mb-0">Complete what you know, generate with Gemini, then review before saving.</p>
+        </div>
+        <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Back</a>
+    </div>
+
+    <form method="post" class="resume-form">
+        <div class="form-section">
+            <h2>Basic Information</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Resume Title</label>
+                    <input class="form-control" name="title" value="{{ resume.title or '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Template</label>
+                    <select class="form-select" name="template">
+                        {% for value, label in [('classic', 'Classic'), ('modern', 'Modern'), ('compact', 'Compact')] %}
+                            <option value="{{ value }}" {% if (resume.template or 'classic') == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input class="form-control" name="full_name" value="{{ resume.full_name or '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" type="email" name="email" value="{{ resume.email or '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <input class="form-control" name="phone" value="{{ resume.phone or '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Address</label>
+                    <input class="form-control" name="address" value="{{ resume.address or '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">LinkedIn</label>
+                    <input class="form-control" name="linkedin" value="{{ resume.linkedin or '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Portfolio</label>
+                    <input class="form-control" name="portfolio" value="{{ resume.portfolio or '' }}">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Resume Sections</h2>
+            <div class="row g-3">
+                {% for field, label, placeholder in [
+                    ('career_objective', 'Career Objective / Summary', 'Write a short professional summary.'),
+                    ('education', 'Education', 'Degree, institution, year, marks or CGPA.'),
+                    ('experience', 'Experience', 'Internship or job experience with achievements.'),
+                    ('projects', 'Projects', 'Project name, tools used, and result.'),
+                    ('skills', 'Skills', 'Python, Flask, SQLite, Communication, Teamwork'),
+                    ('certifications', 'Certifications', 'Course or certification names.'),
+                    ('languages', 'Languages', 'English, Urdu'),
+                    ('interests', 'Interests', 'Optional interests or activities.')
+                ] %}
+                    <div class="col-md-6">
+                        <label class="form-label">{{ label }}</label>
+                        <textarea class="form-control" name="{{ field }}" rows="5" placeholder="{{ placeholder }}">{{ resume[field] or '' }}</textarea>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Cancel</a>
+            <button class="btn btn-outline-primary" type="submit" name="action" value="generate_ai" formnovalidate>Generate With Gemini</button>
+            <button class="btn btn-primary" type="submit" name="action" value="save">Save Resume</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

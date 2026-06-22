@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Resume Preview{% endblock %}
+{% block content %}
+<section class="container pb-5">
+    <div class="preview-toolbar">
+        <div>
+            <p class="eyebrow text-primary">Preview</p>
+            <h1>{{ resume.title }}</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a class="btn btn-outline-primary" href="{{ url_for('edit_resume', resume_id=resume.id) }}">Edit</a>
+            <a class="btn btn-success" href="{{ url_for('download_resume', resume_id=resume.id) }}">Download PDF</a>
+        </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+            <article class="resume-paper template-{{ resume.template }}">
+                <header>
+                    <h2>{{ resume.full_name }}</h2>
+                    <p>
+                        {{ resume.email }}
+                        {% if resume.phone %} | {{ resume.phone }}{% endif %}
+                        {% if resume.address %} | {{ resume.address }}{% endif %}
+                    </p>
+                    <p>
+                        {% if resume.linkedin %}{{ resume.linkedin }}{% endif %}
+                        {% if resume.portfolio %} | {{ resume.portfolio }}{% endif %}
+                    </p>
+                </header>
+
+                {% for field, label in [
+                    ('career_objective', 'Career Objective'),
+                    ('education', 'Education'),
+                    ('experience', 'Experience'),
+                    ('projects', 'Projects'),
+                    ('skills', 'Skills'),
+                    ('certifications', 'Certifications'),
+                    ('languages', 'Languages'),
+                    ('interests', 'Interests')
+                ] %}
+                    {% if resume[field] %}
+                        <section>
+                            <h3>{{ label }}</h3>
+                            <p>{{ resume[field]|replace('\n', '<br>')|safe }}</p>
+                        </section>
+                    {% endif %}
+                {% endfor %}
+            </article>
+        </div>
+        <div class="col-lg-4">
+            <aside class="suggestion-panel">
+                <h2>AI Suggestions</h2>
+                <div class="suggestion-box">
+                    <h3>Suggested Summary</h3>
+                    <p>{{ suggestions.summary }}</p>
+                </div>
+                <div class="suggestion-box">
+                    <h3>Recommended Skills</h3>
+                    {% if suggestions.skills %}
+                        <div class="skill-list">
+                            {% for skill in suggestions.skills %}
+                                <span>{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p>Your skills section already looks well covered.</p>
+                    {% endif %}
+                </div>
+                <div class="suggestion-box">
+                    <h3>Improvement Tips</h3>
+                    <ul>
+                        {% for tip in suggestions.tips %}
+                            <li>{{ tip }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
