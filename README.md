@@ -81,6 +81,7 @@ On Windows, you can also double-click `run_project.bat`. It installs dependencie
 The app does not store your API key. It reads `GEMINI_API_KEY` from your environment when Flask is running.
 
 ## Project Structure
+The Project Structure is following 
 
 ```text
 AI_Resume_Builder/
